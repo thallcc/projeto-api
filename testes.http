@@ -1,0 +1,57 @@
+### 1. Cadastrar um Cliente
+POST http://localhost:8080/api/clientes
+Content-Type: application/json
+
+{
+  "nome": "Mariana Silva",
+  "telefone": "83999991111",
+  "email": "mariana@email.com"
+}
+
+### 2. Criar uma Encomenda para o Cliente 1
+POST http://localhost:8080/api/encomendas/cliente/1
+Content-Type: application/json
+
+{
+  "descricao": "50 Canecas personalizadas de porcelana com logo",
+  "quantidade": 50,
+  "valorTotal": 1250.00,
+  "dataEntrega": "2026-12-15"
+}
+
+### 3. Registrar um Sinal de Pagamento (500 reais)
+POST http://localhost:8080/api/pagamentos/encomenda/1
+Content-Type: application/json
+
+{
+  "valorPago": 500.00,
+  "formaPagamento": "PIX"
+}
+
+### 4. Mudar status da encomenda 1 para EM_PRODUCAO (funciona!)
+PATCH http://localhost:8080/api/encomendas/1/status?status=EM_PRODUCAO
+
+### 5. Pagar o restante com mais do que falta para quitar a encomenda 1 (1050.00) (nao funciona pois eh mais que o que falta para concluir o pagamento)
+POST http://localhost:8080/api/pagamentos/encomenda/1
+Content-Type: application/json
+
+{
+  "valorPago": 1050.00,
+  "formaPagamento": "CARTAO_CREDITO"
+}
+
+### 6. Tentar marcar como ENTREGUE (nao funciona pois nao aceitou o pagamento anterior e nao quitou, o sistema nao libera!)
+PATCH http://localhost:8080/api/encomendas/1/status?status=ENTREGUE
+
+###  7. Agora sim, pagar o restante (750.00) para quitar a encomenda 1 (funciona!)
+POST http://localhost:8080/api/pagamentos/encomenda/1
+Content-Type: application/json
+
+{
+    "valorPago": 750.00,
+    "formaPagamento": "CARTAO_DEBITO"
+}
+
+### 8. Agora sim marcar como ENTREGUE (como quitou, o sistema libera!)
+PATCH http://localhost:8080/api/encomendas/1/status?status=ENTREGUE
+
