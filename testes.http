@@ -55,3 +55,11 @@ Content-Type: application/json
 ### 8. Agora sim marcar como ENTREGUE (como quitou, o sistema libera!)
 PATCH http://localhost:8080/api/encomendas/1/status?status=ENTREGUE
 
+### Listar todos os clientes
+GET http://localhost:8080/api/clientes
+
+### Listar todas as encomendas
+GET http://localhost:8080/api/encomendas
+
+### Consultar saldo restante da encomenda 1
+GET http://localhost:8080/api/pagamentos/encomenda/1/saldo
